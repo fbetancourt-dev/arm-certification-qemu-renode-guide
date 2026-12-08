@@ -1,0 +1,17 @@
+using sysbus
+
+$name?="psa-cert"
+$repl?=@atsame70q21b.repl
+$elf?=@psa-arch-tests-crypto.elf
+
+mach create $name
+machine LoadPlatformDescription $repl
+
+showAnalyzer sysbus.uart0
+
+macro reset
+"""
+    sysbus LoadELF $elf
+"""
+
+runMacro $reset
